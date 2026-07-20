@@ -38,7 +38,22 @@ const PROJECTS: {
   desc: string;
   live: boolean;
   oss: boolean;
-}[] = [];
+  githubUrl: string;
+  liveUrl: string;
+}[] = [
+  {
+    id: "01",
+    name: "Career Roadmap AI",
+    type: "Full-stack Career Planning Platform",
+    stack: ["React", "TypeScript", "Express", "Prisma", "PostgreSQL", "AI"],
+    stars: 0,
+    desc: "A personalized career planning platform featuring skill-gap analysis, dynamic learning roadmaps, an AI mentor, GitHub portfolio synchronization, and role-based administration.",
+    live: true,
+    oss: true,
+    githubUrl: "https://github.com/vthong272/career-roadmap-ai",
+    liveUrl: "https://career-roadmap-ai-frontend.vercel.app",
+  },
+];
 
 const EXPERIENCE = [
   {
@@ -571,22 +586,30 @@ export default function App() {
                   )}
                   <div className="flex gap-2">
                     {p.oss && (
-                      <motion.button
+                      <motion.a
+                        href={p.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`View ${p.name} source code on GitHub`}
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
                         className="w-8 h-8 border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors"
                       >
                         <Github size={13} />
-                      </motion.button>
+                      </motion.a>
                     )}
                     {p.live && (
-                      <motion.button
+                      <motion.a
+                        href={p.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Open ${p.name} live demo`}
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
                         className="w-8 h-8 border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors"
                       >
                         <ExternalLink size={13} />
-                      </motion.button>
+                      </motion.a>
                     )}
                     <motion.div
                       className={activeProject === p.id ? "text-primary" : "text-muted-foreground"}
